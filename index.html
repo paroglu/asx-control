@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ASX Control" />
+  <title>ASX Control</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PAROĞLU GARAGE</p>
+        <h1>ASX Control</h1>
+      </div>
+      <button id="connectionPill" class="pill online" aria-label="Bağlantı durumu">
+        <span class="dot"></span><span id="connectionText">Demo bağlı</span>
+      </button>
+    </header>
+
+    <section class="vehicle-card glass">
+      <div class="vehicle-art" aria-hidden="true">
+        <div class="car-glow"></div>
+        <svg viewBox="0 0 640 260" role="img" aria-label="Araç silüeti">
+          <defs>
+            <linearGradient id="body" x1="0" x2="1">
+              <stop offset="0" stop-color="#202630"/>
+              <stop offset="0.5" stop-color="#414a58"/>
+              <stop offset="1" stop-color="#161a22"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#body)" d="M80 167l39-56c12-18 33-30 55-33l203-25c40-5 77 11 102 42l48 58 41 13c20 6 32 23 32 43v15H48v-20c0-18 12-33 32-37z"/>
+          <path fill="#11161e" d="M170 103l209-26c29-3 55 7 75 29l31 38H145z"/>
+          <path fill="#222a35" d="M160 112l224-27c20-2 38 4 52 18l26 31H142z" opacity=".95"/>
+          <circle cx="170" cy="216" r="37" fill="#07090d"/><circle cx="170" cy="216" r="19" fill="#535d6c"/>
+          <circle cx="488" cy="216" r="37" fill="#07090d"/><circle cx="488" cy="216" r="19" fill="#535d6c"/>
+          <path d="M92 173h66m355-8h61" stroke="#ff5a63" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="vehicle-copy">
+        <span class="badge">Mitsubishi ASX • 2015</span>
+        <h2>Aracın hazır.</h2>
+        <p id="lastUpdate">Durum az önce güncellendi</p>
+      </div>
+    </section>
+
+    <section class="metrics-grid" aria-label="Araç bilgileri">
+      <article class="metric glass"><span>Akü</span><strong id="battery">12.6 V</strong><small>Normal</small></article>
+      <article class="metric glass"><span>Yakıt</span><strong id="fuel">68%</strong><small>≈ 510 km</small></article>
+      <article class="metric glass"><span>İç sıcaklık</span><strong id="temp">24°C</strong><small>Kabin</small></article>
+      <article class="metric glass"><span>Konum</span><strong id="location">Park halinde</strong><small>GPS modülü</small></article>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">HIZLI KONTROL</p><h3>Araç komutları</h3></div>
+      <button class="text-button" id="refreshBtn">Yenile</button>
+    </section>
+
+    <section class="controls-grid">
+      <button class="control glass active" data-command="lock" id="lockBtn">
+        <span class="icon">🔒</span><span><b id="lockLabel">Kilitli</b><small>Dokun: kilidi aç</small></span>
+      </button>
+      <button class="control glass" data-command="lights" id="lightsBtn">
+        <span class="icon">💡</span><span><b id="lightsLabel">Park ışıkları</b><small id="lightsHint">Kapalı</small></span>
+      </button>
+      <button class="control glass" data-command="locate" id="locateBtn">
+        <span class="icon">📍</span><span><b>Aracı bul</b><small>Işıkları kısa yak</small></span>
+      </button>
+      <button class="control glass danger disabled" id="startBtn" aria-disabled="true">
+        <span class="icon">⏻</span><span><b>Motoru çalıştır</b><small>Donanım doğrulaması gerekli</small></span>
+      </button>
+    </section>
+
+    <section class="activity glass">
+      <div class="section-head compact"><div><p class="eyebrow">SON HAREKETLER</p><h3>Aktivite</h3></div></div>
+      <ul id="activityList">
+        <li><span class="activity-dot"></span><div><b>Uygulama açıldı</b><small>Demo modunda</small></div><time>şimdi</time></li>
+      </ul>
+    </section>
+
+    <section class="gateway glass">
+      <div><p class="eyebrow">BAĞLANTI</p><h3>Araç Gateway</h3><p>Gerçek donanım bağlandığında uygulama komutları güvenli HTTPS API üzerinden gönderir.</p></div>
+      <button id="settingsBtn" class="primary">Ayarlar</button>
+    </section>
+
+    <p class="legal">Sürüş sırasında kullanmayın. Gerçek kilit/ışık/motor işlevleri yalnızca size ait araçta, uygun sigorta ve profesyonel montajla etkinleştirilmelidir.</p>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-title"><div><p class="eyebrow">GATEWAY</p><h3>Bağlantı Ayarları</h3></div><button class="close" value="cancel">×</button></div>
+      <label>API adresi<input id="apiBase" placeholder="https://gateway.example.com" /></label>
+      <label>Erişim anahtarı<input id="apiToken" type="password" placeholder="••••••••" /></label>
+      <label class="switch-row"><span><b>Demo modu</b><small>Gerçek komut göndermez</small></span><input id="demoMode" type="checkbox" checked /></label>
+      <button id="saveSettings" value="default" class="primary wide">Kaydet</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
